@@ -51,6 +51,11 @@ export const formatOrderDate = (dateString: string): string => {
     dayLabel = 'Сегодня';
   } else if (dayDifference === 1) {
     dayLabel = 'Вчера';
+  } else if (dayDifference === -1) {
+    dayLabel = 'Завтра';
+  } else if (dayDifference < 0) {
+    const daysUntil = -dayDifference;
+    dayLabel = `Через ${daysUntil} ${getDayWord(daysUntil)}`;
   } else {
     dayLabel = `${dayDifference} ${getDayWord(dayDifference)} назад`;
   }
