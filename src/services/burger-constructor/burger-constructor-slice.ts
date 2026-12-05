@@ -54,6 +54,17 @@ export const burgerConstructorSlice = createSlice({
       action: PayloadAction<TMoveConstructorIngredientPayload>
     ) => {
       const { fromIndex, toIndex } = action.payload;
+      if (
+        !Number.isInteger(fromIndex) ||
+        !Number.isInteger(toIndex) ||
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= state.ingredients.length ||
+        toIndex >= state.ingredients.length ||
+        fromIndex === toIndex
+      ) {
+        return;
+      }
       const [movedIngredient] = state.ingredients.splice(fromIndex, 1);
 
       if (movedIngredient) {
