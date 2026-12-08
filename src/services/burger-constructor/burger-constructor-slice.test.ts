@@ -89,6 +89,28 @@ describe('burgerConstructorSlice', () => {
     expect(state.ingredients).toEqual([secondIngredient, firstIngredient]);
   });
 
+  it.each([
+    { fromIndex: -1, toIndex: 0 },
+    { fromIndex: 0, toIndex: -1 },
+    { fromIndex: 2, toIndex: 0 },
+    { fromIndex: 0, toIndex: 2 },
+    { fromIndex: 0.5, toIndex: 1 },
+    { fromIndex: 0, toIndex: 0.5 },
+    { fromIndex: 0, toIndex: 0 },
+  ])('ignores invalid or unchanged moves: %o', (indices) => {
+    const initial = {
+      bun: null,
+      ingredients: [
+        withConstructorId(testSauce, 'first'),
+        { ...testMain, constructorId: 'second' },
+      ],
+    };
+
+    expect(
+      burgerConstructorSlice.reducer(initial, moveConstructorIngredient(indices))
+    ).toBe(initial);
+  });
+
   it('clears the constructor', () => {
     const state = burgerConstructorSlice.reducer(
       {
