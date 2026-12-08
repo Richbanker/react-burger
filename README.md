@@ -1,6 +1,10 @@
-# Stellar Burger
+# Stellar Burgers — конструктор бургеров
 
-Интерактивный конструктор бургеров на React и TypeScript с drag-and-drop, управлением состоянием через Redux Toolkit, маршрутизацией и Playwright smoke-тестом основного экрана.
+[Публичное демо](https://richbanker.github.io/react-burger/) · [Открыть проект](https://rebrand.ly/richbanker-burger)
+
+[![Просмотры README](https://vbr.nathanchung.dev/badge?page_id=Richbanker.react-burger&text=README_Views)](https://github.com/Richbanker/react-burger)
+
+Интерактивный конструктор бургеров на React и TypeScript с drag-and-drop, управлением состоянием через Redux Toolkit, маршрутизацией и проверками Vitest и Playwright.
 
 ## Основные возможности
 
@@ -8,7 +12,7 @@
 - управление состоянием через Redux Toolkit;
 - маршрутизация и модальные сценарии;
 - адаптивный интерфейс;
-- end-to-end smoke-тест с mock API;
+- Playwright-сценарии конструктора с имитацией API;
 - автоматические проверки кода перед коммитом.
 
 ## Стек
@@ -19,7 +23,7 @@
 - React Router;
 - React DnD;
 - Vite;
-- Vitest и Testing Library настроены как test stack; unit-тесты пока не добавлены;
+- Vitest и Testing Library;
 - Playwright;
 - ESLint, Stylelint и Prettier;
 - Husky и lint-staged.
@@ -30,18 +34,19 @@
 
 ```bash
 npm run check
+npm test -- --run
 npm run e2e
 npm run build
 ```
 
-`npm run test` запускает Vitest в watch-режиме, однако test suite для Vitest в текущей версии отсутствует. Playwright покрывает smoke-сценарий загрузки конструктора с mock-ответом API.
+Vitest проверяет Redux-редьюсеры. Playwright проверяет перетаскивание ингредиентов, карточки ингредиентов и создание заказа, используя записанные ответы API.
 
 ## Локальный запуск
 
 ```bash
 git clone https://github.com/Richbanker/react-burger.git
 cd react-burger
-npm install
+npm ci
 npm run dev
 ```
 
@@ -60,9 +65,9 @@ npm run preview
 
 - Redux Toolkit хранит ингредиенты, состояние конструктора, пользователя и заказы;
 - React DnD отвечает за добавление и перестановку ингредиентов;
-- React Router разделяет каталог, ленту заказов, профиль и модальные сценарии;
+- React Router разделяет каталог, ленту заказов, профиль и модальные сценарии. Маршруты после `#` поддерживают прямые ссылки и перезагрузку на GitHub Pages;
 - API-вызовы и обновление токена вынесены в сервисный слой;
-- Playwright изолирует внешний API через mock-ответ в smoke-тесте.
+- WebSocket обновляет публичную ленту заказов и историю заказов пользователя.
 
 ## Статус
 
