@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { getOrderIngredients, getOrderPrice, getOrderStatusText, formatOrderDate } from './order';
+
+import {
+  getOrderIngredients,
+  getOrderPrice,
+  getOrderStatusText,
+  formatOrderDate,
+} from './order';
+
 import type { TIngredient } from './types';
 
 const ingredient = (id: string, price: number): TIngredient => ({
@@ -22,7 +29,9 @@ describe('утилиты заказа', () => {
 
   it('сохраняет порядок и повторы ингредиентов', () => {
     expect(getOrderIngredients(['b', 'a', 'b'], ingredients)).toEqual([
-      ingredients[1], ingredients[0], ingredients[1],
+      ingredients[1],
+      ingredients[0],
+      ingredients[1],
     ]);
   });
 
