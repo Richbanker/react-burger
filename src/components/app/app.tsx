@@ -63,9 +63,18 @@ export const App = (): React.JSX.Element => {
     return (
       <div className={styles.app}>
         <AppHeader />
-        <p className="text text_type_main-medium mt-10">
+        <p className="text text_type_main-medium mt-10" role="alert">
           Произошла ошибка при загрузке ингредиентов
         </p>
+        <button
+          type="button"
+          className="text text_type_main-default mt-4"
+          onClick={() => {
+            void dispatch(fetchIngredients());
+          }}
+        >
+          Повторить загрузку
+        </button>
       </div>
     );
   }
