@@ -29,11 +29,7 @@ export const IngredientDetails = ({
 
   return (
     <article className={styles.details}>
-      <img
-        className={styles.image}
-        src={currentIngredient.image_large}
-        alt={currentIngredient.name}
-      />
+      <img className={styles.image} src={currentIngredient.image_large} alt="" />
 
       <h3 className="text text_type_main-medium mt-4 mb-8">{currentIngredient.name}</h3>
 
