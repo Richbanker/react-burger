@@ -106,7 +106,9 @@ describe('burgerConstructorSlice', () => {
       ],
     };
 
-    expect(burgerConstructorSlice.reducer(initial, moveConstructorIngredient(indices))).toBe(initial);
+    expect(
+      burgerConstructorSlice.reducer(initial, moveConstructorIngredient(indices))
+    ).toBe(initial);
   });
 
   it('clears the constructor', () => {
