@@ -142,7 +142,10 @@ export const BurgerIngredients = ({
     const ingredientType = value as TIngredientType;
 
     setCurrentTab(ingredientType);
-    sectionRefs.current[ingredientType]?.scrollIntoView({ behavior: 'smooth' });
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sectionRefs.current[ingredientType]?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'instant' : 'smooth',
+    });
   };
 
   const handleIngredientClick = (ingredient: TIngredient): void => {
