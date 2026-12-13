@@ -1,5 +1,5 @@
 ﻿import { CloseIcon } from '@krgaa/react-developer-burger-ui-components';
-import { useEffect } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import { ModalOverlay } from '@components/modal-overlay/modal-overlay';
@@ -19,6 +19,20 @@ export const Modal = ({
   children,
   onClose,
 }: TModalProps): React.JSX.Element | null => {
+  const titleId = useId();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
+    };
+  }, []);
+
   useEffect((): (() => void) => {
     const handleEscClose = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
@@ -45,18 +59,19 @@ export const Modal = ({
         className={styles.modal}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={title ? 'modal-title' : undefined}
+        aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : 'Диалоговое окно'}
       >
         <header className={styles.header}>
           <h2
-            id={title ? 'modal-title' : undefined}
+            id={title ? titleId : undefined}
             className={`${styles.title} text text_type_main-large`}
           >
             {title}
           </h2>
           <button
             className={styles.close_button}
+            ref={closeButtonRef}
             data-testid="modal-close"
             type="button"
             aria-label="Закрыть модальное окно"
