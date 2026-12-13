@@ -1,7 +1,11 @@
 import { useParams } from 'react-router-dom';
 
 import { useAppSelector } from '@services/hooks';
-import { selectIngredients } from '@services/ingredients/ingredients-slice';
+import {
+  selectIngredients,
+  selectIngredientsError,
+  selectIngredientsIsLoading,
+} from '@services/ingredients/ingredients-slice';
 
 import type { TIngredient } from '@utils/types';
 
@@ -16,8 +20,26 @@ export const IngredientDetails = ({
 }: TIngredientDetailsProps): React.JSX.Element => {
   const { id } = useParams();
   const ingredients = useAppSelector(selectIngredients);
+  const isLoading = useAppSelector(selectIngredientsIsLoading);
+  const error = useAppSelector(selectIngredientsError);
   const currentIngredient =
     ingredient ?? ingredients.find((item) => item._id === id) ?? null;
+
+  if (!currentIngredient && isLoading) {
+    return (
+      <p role="status" className="text text_type_main-medium text_color_inactive">
+        Загрузка ингредиента…
+      </p>
+    );
+  }
+
+  if (!currentIngredient && error) {
+    return (
+      <p role="alert" className="text text_type_main-medium text_color_inactive">
+        Не удалось загрузить ингредиенты
+      </p>
+    );
+  }
 
   if (!currentIngredient) {
     return (
