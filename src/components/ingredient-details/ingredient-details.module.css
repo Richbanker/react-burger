@@ -26,3 +26,23 @@
   gap: 8px;
   min-width: 112px;
 }
+
+@media (width <= 900px) {
+  .image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .nutrients {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  .nutrient {
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}

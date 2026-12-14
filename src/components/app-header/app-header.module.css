@@ -36,3 +36,32 @@
   align-items: center;
   margin: 0 auto;
 }
+
+@media (width <= 900px) {
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    box-sizing: border-box;
+    height: auto;
+  }
+
+  .menu_part_left,
+  .link_position_last {
+    flex-basis: auto;
+  }
+
+  .menu_part_left {
+    gap: 12px;
+  }
+
+  .menu_part_left > a {
+    margin-left: 0;
+  }
+
+  .logo {
+    flex: 0 0 100%;
+    order: -1;
+    justify-content: center;
+  }
+}

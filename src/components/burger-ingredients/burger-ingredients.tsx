@@ -6,8 +6,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { DND_TYPES } from '@utils/constants';
 
-import { selectConstructorIngredientCounts } from '../../services/burger-constructor/burger-constructor-slice';
-import { useAppSelector } from '../../services/hooks';
+import {
+  addConstructorIngredient,
+  selectConstructorIngredientCounts,
+} from '../../services/burger-constructor/burger-constructor-slice';
+import { useAppDispatch, useAppSelector } from '../../services/hooks';
 
 import type { TIngredient } from '@utils/types';
 
@@ -21,6 +24,7 @@ type TIngredientCardProps = {
   ingredient: TIngredient;
   count: number;
   onClick: (ingredient: TIngredient) => void;
+  onAdd: (ingredient: TIngredient) => void;
 };
 
 type TIngredientType = 'bun' | 'sauce' | 'main';
@@ -34,6 +38,7 @@ const IngredientCard = ({
   ingredient,
   count,
   onClick,
+  onAdd,
 }: TIngredientCardProps): React.JSX.Element => {
   const cardRef = useRef<HTMLLIElement>(null);
 
@@ -73,6 +78,14 @@ const IngredientCard = ({
           {ingredient.name}
         </h3>
       </button>
+      <button
+        className={styles.add_button}
+        type="button"
+        aria-label={`В бургер: ${ingredient.name}`}
+        onClick={() => onAdd(ingredient)}
+      >
+        В бургер
+      </button>
     </li>
   );
 };
@@ -80,6 +93,7 @@ const IngredientCard = ({
 export const BurgerIngredients = ({
   ingredients,
 }: TBurgerIngredientsProps): React.JSX.Element => {
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const location = useLocation();
   const ingredientCounts = useAppSelector(selectConstructorIngredientCounts);
@@ -151,6 +165,10 @@ export const BurgerIngredients = ({
     });
   };
 
+  const handleIngredientAdd = (ingredient: TIngredient): void => {
+    dispatch(addConstructorIngredient(ingredient));
+  };
+
   const renderIngredients = (items: TIngredient[]): React.JSX.Element[] =>
     items.map((ingredient) => (
       <IngredientCard
@@ -158,6 +176,7 @@ export const BurgerIngredients = ({
         ingredient={ingredient}
         count={ingredientCounts[ingredient._id] ?? 0}
         onClick={handleIngredientClick}
+        onAdd={handleIngredientAdd}
       />
     ));
 

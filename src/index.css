@@ -15,3 +15,57 @@ body {
     scrollbar-width: thin;
   }
 }
+
+.diner-home {
+  padding-top: 16px;
+  background: radial-gradient(ellipse at 90% 0%, #48232d 0%, transparent 58%);
+}
+
+.diner-home .diner-kicker {
+  margin: 0 20px;
+  padding: 8px 12px;
+  color: #ffd3a6;
+  font: 700 12px/1.5 system-ui, sans-serif;
+  letter-spacing: .12em;
+  background: #33212b;
+  border-left: 4px solid #ff756b;
+}
+
+.diner-home .page_title {
+  box-sizing: border-box;
+  margin-top: 18px;
+  color: #fff1d7;
+  font-size: clamp(30px, 5vw, 58px);
+  font-family: "Georgia", serif;
+  letter-spacing: -.025em;
+}
+
+.diner-home :focus-visible {
+  outline: 2px solid #ff9a85;
+  outline-offset: 3px;
+}
+
+.diner-home .page_main {
+  gap: 20px;
+  box-sizing: border-box;
+  width: min(100%, 1280px);
+}
+
+.diner-home .page_main > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+
+@media (width <= 900px) {
+  .diner-home .page_main {
+    flex-direction: column;
+    padding-inline: 14px;
+  }
+
+  .diner-home .page_main > * {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+  }
+}
