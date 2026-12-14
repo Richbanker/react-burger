@@ -80,3 +80,21 @@
   border-color: var(--colors-interface-accent);
   box-shadow: 0 0 12px var(--colors-interface-accent);
 }
+
+@media (width <= 900px) {
+  .order {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .placeholder {
+    width: 100%;
+    padding-inline: 12px;
+  }
+
+  .placeholder p {
+    padding-left: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

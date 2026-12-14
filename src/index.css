@@ -43,3 +43,31 @@ body {
   outline: 2px solid #ff9a85;
   outline-offset: 3px;
 }
+
+.diner-home .page_main {
+  box-sizing: border-box;
+  width: min(100%, 1280px);
+  gap: 20px;
+}
+
+.diner-home .page_main > * {
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.diner-home .page_title {
+  box-sizing: border-box;
+}
+
+@media (width <= 900px) {
+  .diner-home .page_main {
+    flex-direction: column;
+    padding-inline: 14px;
+  }
+
+  .diner-home .page_main > * {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+  }
+}
