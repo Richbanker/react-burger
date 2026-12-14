@@ -15,3 +15,31 @@ body {
     scrollbar-width: thin;
   }
 }
+
+.diner-home {
+  background: radial-gradient(ellipse at 90% 0%, #48232d 0%, transparent 58%);
+  padding-top: 16px;
+}
+
+.diner-home .diner-kicker {
+  margin: 0 20px;
+  padding: 8px 12px;
+  border-left: 4px solid #ff756b;
+  color: #ffd3a6;
+  background: #33212b;
+  font: 700 12px/1.5 system-ui, sans-serif;
+  letter-spacing: .12em;
+}
+
+.diner-home .page_title {
+  margin-top: 18px;
+  color: #fff1d7;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 5vw, 58px);
+  letter-spacing: -.025em;
+}
+
+.diner-home :focus-visible {
+  outline: 2px solid #ff9a85;
+  outline-offset: 3px;
+}

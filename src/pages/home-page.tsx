@@ -9,7 +9,8 @@ type THomePageProps = {
 
 export const HomePage = ({ ingredients }: THomePageProps): React.JSX.Element => {
   return (
-    <main className="page_home">
+    <main className="page_home diner-home">
+      <p className="diner-kicker">STELLAR BURGERS / КОНСТРУКТОР</p>
       <h1 className="page_title text text_type_main-large mt-10 mb-5 pl-5">
         Соберите бургер
       </h1>
