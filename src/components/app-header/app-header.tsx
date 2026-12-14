@@ -18,13 +18,14 @@ export const AppHeader = (): React.JSX.Element => {
     <header className={styles.header}>
       <nav aria-label="Основная навигация" className={`${styles.menu} p-4`}>
         <div className={styles.menu_part_left}>
-          <NavLink
+          <Link
             className={`${styles.link} ${isConstructorActive ? styles.link_active : ''}`}
             to="/"
+            aria-current={location.pathname === '/' ? 'page' : isConstructorActive ? 'location' : undefined}
           >
             <BurgerIcon type={isConstructorActive ? 'primary' : 'secondary'} />
             <p className="text text_type_main-default ml-2">Конструктор</p>
-          </NavLink>
+          </Link>
           <NavLink
             className={({ isActive }) =>
               `${styles.link} ${isActive ? styles.link_active : ''} ml-10`
