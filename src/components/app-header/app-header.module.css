@@ -39,11 +39,11 @@
 
 @media (width <= 900px) {
   .menu {
-    box-sizing: border-box;
-    height: auto;
     flex-wrap: wrap;
     justify-content: center;
     gap: 14px;
+    box-sizing: border-box;
+    height: auto;
   }
 
   .menu_part_left,
@@ -60,8 +60,8 @@
   }
 
   .logo {
-    order: -1;
     flex: 0 0 100%;
+    order: -1;
     justify-content: center;
   }
 }

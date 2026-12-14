@@ -76,7 +76,10 @@ test('opens ingredient details and closes the modal with the close button', asyn
 
   const sauceCard = page.getByTestId(`ingredient-card-${testData.sauce.id}`);
 
-  await sauceCard.getByRole('button').click();
+  await sauceCard
+    .getByRole('button', { name: /Соус Spicy-X/ })
+    .filter({ hasNotText: 'В бургер' })
+    .click();
 
   const modal = page.getByTestId('modal');
   const calories = modal.getByText('Калории, ккал').locator('..');
@@ -138,4 +141,38 @@ test('creates an authenticated order and closes the order details modal', async 
   await page.getByTestId('modal-close').click();
 
   await expect(modal).toBeHidden();
+});
+
+test.describe('touch constructor', () => {
+  test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+
+  test('adds a bun and sauce and keeps the detail dialog controls on screen', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const constructor = page.getByTestId('burger-constructor');
+    const bun = page.getByTestId(`ingredient-card-${testData.bun.id}`);
+    const sauce = page.getByTestId(`ingredient-card-${testData.sauce.id}`);
+
+    await bun.getByRole('button', { name: `В бургер: ${testData.bun.name}` }).tap();
+    await sauce.getByRole('button', { name: `В бургер: ${testData.sauce.name}` }).tap();
+    await expect(
+      constructor.getByText(`${testData.bun.name} (верх)`, { exact: true })
+    ).toBeVisible();
+    await expect(
+      constructor.getByText(testData.sauce.name, { exact: true })
+    ).toBeVisible();
+    await expect(page.getByTestId('modal')).toHaveCount(0);
+
+    await sauce
+      .getByRole('button', { name: /Соус Spicy-X/ })
+      .filter({ hasNotText: 'В бургер' })
+      .tap();
+    const modal = page.getByTestId('modal');
+    const close = page.getByTestId('modal-close');
+    await expect(modal).toBeInViewport();
+    await expect(close).toBeInViewport({ ratio: 1 });
+    await close.tap();
+    await expect(modal).toBeHidden();
+  });
 });

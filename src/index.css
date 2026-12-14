@@ -17,25 +17,26 @@ body {
 }
 
 .diner-home {
-  background: radial-gradient(ellipse at 90% 0%, #48232d 0%, transparent 58%);
   padding-top: 16px;
+  background: radial-gradient(ellipse at 90% 0%, #48232d 0%, transparent 58%);
 }
 
 .diner-home .diner-kicker {
   margin: 0 20px;
   padding: 8px 12px;
-  border-left: 4px solid #ff756b;
   color: #ffd3a6;
-  background: #33212b;
   font: 700 12px/1.5 system-ui, sans-serif;
   letter-spacing: .12em;
+  background: #33212b;
+  border-left: 4px solid #ff756b;
 }
 
 .diner-home .page_title {
+  box-sizing: border-box;
   margin-top: 18px;
   color: #fff1d7;
-  font-family: Georgia, serif;
   font-size: clamp(30px, 5vw, 58px);
+  font-family: "Georgia", serif;
   letter-spacing: -.025em;
 }
 
@@ -45,19 +46,16 @@ body {
 }
 
 .diner-home .page_main {
+  gap: 20px;
   box-sizing: border-box;
   width: min(100%, 1280px);
-  gap: 20px;
 }
 
 .diner-home .page_main > * {
-  min-width: 0;
   flex: 1 1 0;
+  min-width: 0;
 }
 
-.diner-home .page_title {
-  box-sizing: border-box;
-}
 
 @media (width <= 900px) {
   .diner-home .page_main {

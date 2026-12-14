@@ -33,3 +33,32 @@
   border: none;
   cursor: pointer;
 }
+
+@media (width <= 900px) {
+  .modal {
+    box-sizing: border-box;
+    width: calc(100% - 24px);
+    max-width: 800px;
+    min-height: 0;
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+    overflow: auto;
+    border-radius: 20px;
+  }
+
+  .header {
+    gap: 8px;
+    min-height: 44px;
+  }
+
+  .title {
+    min-width: 0;
+    font-size: clamp(20px, 5vw, 32px);
+    overflow-wrap: anywhere;
+  }
+
+  .close_button {
+    flex: 0 0 44px;
+    min-height: 44px;
+  }
+}
