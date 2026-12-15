@@ -224,7 +224,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
           } ml-8 mr-4`}
         >
           <p className="text text_type_main-default text_color_inactive">
-            Перетащите булку
+            Булка: нажмите «В бургер»
           </p>
         </div>
       )}
@@ -249,7 +249,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
             }`}
           >
             <p className="text text_type_main-default text_color_inactive">
-              Перетащите начинку или соус
+              Начинка или соус: «В бургер»
             </p>
           </li>
         )}
@@ -272,7 +272,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
           } ml-8 mr-4`}
         >
           <p className="text text_type_main-default text_color_inactive">
-            Перетащите булку
+            Булка: нажмите «В бургер»
           </p>
         </div>
       )}
