@@ -105,6 +105,36 @@ describe('feedSlice', () => {
     ).toEqual({ ...state, error: 'feed error' });
   });
 
+  it('replaces stale orders and clears the error after a successful empty snapshot', () => {
+    const loaded = feedSlice.reducer(
+      getInitialState(),
+      feedMessageReceived(successfulOrdersResponse)
+    );
+    const failed = feedSlice.reducer(
+      loaded,
+      feedMessageReceived({
+        success: false,
+        orders: [],
+        total: 0,
+        totalToday: 0,
+        message: 'feed error',
+      })
+    );
+    const recovered = feedSlice.reducer(
+      failed,
+      feedMessageReceived({
+        success: true,
+        orders: [],
+        total: 100,
+        totalToday: 0,
+      })
+    );
+
+    expect(failed.orders).toEqual([testOrder]);
+    expect(failed.error).toBe('feed error');
+    expect(recovered).toEqual({ ...getInitialState(), total: 100 });
+  });
+
   it('handles an error', () => {
     const state = { ...getInitialState(), isConnecting: true };
 
