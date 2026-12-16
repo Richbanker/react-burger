@@ -57,12 +57,17 @@ export const FeedPage = (): React.JSX.Element => {
       <h1 className="text text_type_main-large mb-5">Лента заказов</h1>
 
       {isConnecting && orders.length === 0 ? (
-        <div className={styles.loading}>
+        <div className={styles.loading} role="status" aria-label="Подключение к ленте заказов">
           <Preloader />
         </div>
       ) : (
         <div className={styles.content}>
-          <ul className={`${styles.orders} custom-scroll`}>
+          <ul className={`${styles.orders} custom-scroll`} aria-label="Заказы">
+            {orders.length === 0 && !error && (
+              <li className="text text_type_main-default text_color_inactive" role="status">
+                В ленте пока нет заказов.
+              </li>
+            )}
             {orders.map((order) => (
               <OrderCard
                 key={order._id}
