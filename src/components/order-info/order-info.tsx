@@ -5,6 +5,7 @@ import { useParams } from 'react-router-dom';
 import {
   connectFeed,
   disconnectFeed,
+  selectFeedError,
   selectFeedIsConnected,
   selectFeedOrders,
 } from '@services/feed/feed-slice';
@@ -14,6 +15,7 @@ import {
   connectProfileOrders,
   disconnectProfileOrders,
   selectProfileOrders,
+  selectProfileOrdersError,
   selectProfileOrdersIsConnected,
 } from '@services/profile-orders/profile-orders-slice';
 import { formatOrderDate, getOrderIngredients, getOrderStatusText } from '@utils/order';
@@ -39,6 +41,9 @@ export const OrderInfo = ({ source }: TOrderInfoProps): React.JSX.Element => {
   const profileOrders = useAppSelector(selectProfileOrders);
   const isFeedConnected = useAppSelector(selectFeedIsConnected);
   const isProfileConnected = useAppSelector(selectProfileOrdersIsConnected);
+  const feedError = useAppSelector(selectFeedError);
+  const profileError = useAppSelector(selectProfileOrdersError);
+  const error = source === 'feed' ? feedError : profileError;
   const orders = source === 'feed' ? feedOrders : profileOrders;
   const isConnected = source === 'feed' ? isFeedConnected : isProfileConnected;
   const ownsConnection = useRef(!isConnected);
@@ -59,7 +64,15 @@ export const OrderInfo = ({ source }: TOrderInfoProps): React.JSX.Element => {
   if (!order) {
     return (
       <div className={styles.loading}>
-        <Preloader />
+        {error ? (
+          <p role="alert" className="text text_type_main-default text_color_inactive">
+            {error}
+          </p>
+        ) : (
+          <div role="status" aria-label="Загрузка сведений о заказе">
+            <Preloader />
+          </div>
+        )}
       </div>
     );
   }
