@@ -7,6 +7,8 @@ import {
   clearConstructor,
   moveConstructorIngredient,
   removeConstructorIngredient,
+  selectConstructorIngredientCounts,
+  selectConstructorTotalPrice,
   type TConstructorIngredient,
 } from './burger-constructor-slice';
 
@@ -109,6 +111,45 @@ describe('burgerConstructorSlice', () => {
     expect(
       burgerConstructorSlice.reducer(initial, moveConstructorIngredient(indices))
     ).toBe(initial);
+  });
+
+  it('counts duplicate ingredients and both bun halves in selectors', () => {
+    const state = [
+      addConstructorIngredient(testBun),
+      addConstructorIngredient(testSauce),
+      addConstructorIngredient(testSauce),
+      addConstructorIngredient(testMain),
+    ].reduce(burgerConstructorSlice.reducer, getInitialState());
+
+    const root = { burgerConstructor: state };
+    expect(selectConstructorIngredientCounts(root)).toEqual({
+      [testBun._id]: 2,
+      [testSauce._id]: 2,
+      [testMain._id]: 1,
+    });
+    expect(selectConstructorTotalPrice(root)).toBe(
+      testBun.price * 2 + testSauce.price * 2 + testMain.price
+    );
+
+    const replaced = {
+      burgerConstructor: burgerConstructorSlice.reducer(
+        state,
+        addConstructorIngredient(replacementBun)
+      ),
+    };
+    expect(selectConstructorIngredientCounts(replaced)).not.toHaveProperty(testBun._id);
+    expect(selectConstructorTotalPrice(replaced)).toBe(
+      replacementBun.price * 2 + testSauce.price * 2 + testMain.price
+    );
+
+    const cleared = {
+      burgerConstructor: burgerConstructorSlice.reducer(
+        replaced.burgerConstructor,
+        clearConstructor()
+      ),
+    };
+    expect(selectConstructorIngredientCounts(cleared)).toEqual({});
+    expect(selectConstructorTotalPrice(cleared)).toBe(0);
   });
 
   it('clears the constructor', () => {
