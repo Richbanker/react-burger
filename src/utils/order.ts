@@ -22,13 +22,16 @@ const getDayWord = (days: number): string => {
 };
 
 export const getOrderStatusText = (status: TOrderStatus): string => {
-  const statusLabels: Record<TOrderStatus, string> = {
-    created: 'Создан',
-    pending: 'Готовится',
-    done: 'Выполнен',
-  };
-
-  return statusLabels[status];
+  switch (status) {
+    case 'created':
+      return 'Создан';
+    case 'pending':
+      return 'Готовится';
+    case 'done':
+      return 'Выполнен';
+    default:
+      return 'Неизвестный статус';
+  }
 };
 
 export const formatOrderDate = (dateString: string): string => {
