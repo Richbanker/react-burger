@@ -63,6 +63,16 @@ describe('утилиты заказа', () => {
     expect(getOrderStatusText(status)).toBe(label);
   });
 
+
+  it.each(['cancelled', '', 'constructor', '__proto__'])(
+    'отображает безопасный текст для неизвестного статуса %s',
+    (status) => {
+      expect(getOrderStatusText(status as Parameters<typeof getOrderStatusText>[0])).toBe(
+        'Неизвестный статус'
+      );
+    }
+  );
+
   it('возвращает пустую строку для некорректной даты', () => {
     expect(formatOrderDate('not-a-date')).toBe('');
   });
